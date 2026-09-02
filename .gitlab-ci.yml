@@ -1,7 +1,8 @@
-image: node:20
+image: node:22
 
 stages:
   - build
+  - docker-test
 
 build:
   stage: build
@@ -12,3 +13,19 @@ build:
   script:
     - pnpm install --frozen-lockfile
     - pnpm build
+
+docker-test:
+  stage: docker-test
+  image: docker:27-cli
+
+  services:
+    - name: docker:27-dind
+      alias: docker
+
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+
+  script:
+    - docker version
+    - docker info
