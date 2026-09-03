@@ -28,4 +28,5 @@ docker-test:
 
   script:
     - docker version
-    - docker info
+    - docker build -t pope-portfolio:latest .
+    
