@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: pope-portfolio
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: pope-portfolio
+
+  template:
+    metadata:
+      labels:
+        app: pope-portfolio
+
+    spec:
+      containers:
+        - name: pope-portfolio
+          image: 317135986624.dkr.ecr.ap-south-1.amazonaws.com/pope-portfolio:latest
+
+          ports:
+            - containerPort: 3000
