@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: pope-portfolio
+
+spec:
+  selector:
+    app: pope-portfolio
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+
+  type: LoadBalancer
